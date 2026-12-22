@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070b" />
+  <title>Mini Quest — Prototype 01</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #05070b; color: white; font-family: system-ui, sans-serif; }
+    #passthrough { position: fixed; inset: 0; display: flex; z-index: 0; background: #05070b; }
+    .eye { width: 50%; height: 100%; overflow: hidden; position: relative; }
+    .eye video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #render { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    #divider { position: fixed; top: 0; bottom: 0; left: 50%; width: 1px; background: #ffffff55; z-index: 2; }
+    #panel { position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; padding: 24px; background: #05070beF; }
+    #panel .card { width: min(460px, 100%); border: 1px solid #344154; background: #111925; border-radius: 18px; padding: 22px; box-shadow: 0 20px 80px #0009; }
+    h1 { font-size: 25px; margin: 0 0 8px; }
+    p { color: #bdc9d8; line-height: 1.45; font-size: 14px; }
+    button { border: 0; border-radius: 12px; padding: 13px 17px; background: #75e0b1; color: #06140e; font-weight: 750; font-size: 15px; width: 100%; margin-top: 10px; }
+    #status { font-size: 12px; color: #b5c4d5; margin-top: 12px; min-height: 18px; }
+    #reset { position: fixed; z-index: 4; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: auto; padding: 8px 12px; margin: 0; opacity: .9; }
+    #hint { position: fixed; z-index: 4; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: #05070bbd; padding: 7px 10px; border-radius: 9px; font-size: 11px; white-space: nowrap; }
+    @media (orientation: portrait) { #hint::after { content: " • Turn iPhone sideways for VR"; } }
+  </style>
+</head>
+<body>
+  <div id="passthrough">
+    <div class="eye"><video id="videoL" autoplay muted playsinline></video></div>
+    <div class="eye"><video id="videoR" autoplay muted playsinline></video></div>
+  </div>
+  <canvas id="render"></canvas>
+  <div id="divider"></div>
+  <button id="reset" hidden>Recenter view</button>
+  <div id="hint" hidden>Mini Quest Prototype 01 • Camera + head rotation + floating cube</div>
+
+  <section id="panel">
+    <div class="card">
+      <h1>Mini Quest</h1>
+      <p><b>Prototype 01:</b> stereo camera passthrough and a floating virtual cube.</p>
+      <p>Tap Start to grant camera and motion permissions. Then rotate the iPhone slowly. For the VR Box, start the experience before inserting the phone, and make sure the rear camera is not covered.</p>
+      <button id="start">Start experience</button>
+      <div id="status">Waiting for permission…</div>
+    </div>
+  </section>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
